@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "units": "mm",
+  "stock": {
+    "id": "S1",
+    "width": 1000,
+    "height": 600
+  },
+  "parts": [
+    {
+      "id": "P1",
+      "width": 400,
+      "height": 200
+    },
+    {
+      "id": "P2",
+      "width": 400,
+      "height": 200
+    }
+  ],
+  "kerf": 3,
+  "rotation": false
+}

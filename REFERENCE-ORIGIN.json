@@ -1,0 +1,91 @@
+{
+  "source": "../cutledger",
+  "commit": "189c01c0b43e692a1952602d4700c0261073c79c",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "a047f2d94e113a1bb8dc45ed0637260d5e78b8e99de18ce9e527829a00520564"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "7722b2664eba3f8df4777ba101dcefb2b849342512364077eee1c244e963086d"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "f1c7f5f850ae3edc078e16c2a698a69ace9712e468508a0c6a9c6ebf5e2195e8"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "4b03a252f041459a823da59b648cfb58236f2920b6b649cd62089de9cb307678"
+    },
+    {
+      "path": "PROMPT-ARCHIVE.md",
+      "sha256": "fd6c6c89c0a7ebb7b3d6b924f3bca5e1d48d0bd88b234f8aecdac4ded87ecad4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b9e3fb23a321f214e2e4162d98367b99cd4b844af1b77ca248f5da39c98c4fff"
+    },
+    {
+      "path": "RELEASE-NOTES.md",
+      "sha256": "5863205a97442aed2416baf2f6bbf2b21cadb61731e679cd42a29233d0d335c6"
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha256": "9a253a9052f6b19c2d871702d14e5be566ecd6c39f3a2c85e68d3b10b1ff03b8"
+    },
+    {
+      "path": "docs/IMPLEMENTATION-PLAN.md",
+      "sha256": "276f78ae8e6874221bb69dc7594121801e48c06574167703e65d3e25e824af54"
+    },
+    {
+      "path": "docs/synthetic-example.json",
+      "sha256": "bb4d3e6675018ac9aa462bc2e9822e4cceee1125ebc9dcd904452773dd91351b"
+    },
+    {
+      "path": "examples/grain-rejected.json",
+      "sha256": "3b7d39a793e1ab9e3b2881b0ce2cf44f9a0674a43308898c95a7c516889b26c1"
+    },
+    {
+      "path": "examples/polygons.json",
+      "sha256": "cb029075173ea705c9f01d032970b53a0c5bde6c66c99ce6687032abe25a6440"
+    },
+    {
+      "path": "run.sh",
+      "sha256": "16f46c64ef6c0e51b6b531ba63e4d877de96b29ba1adc77c3788f5d04994f115"
+    },
+    {
+      "path": "src/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "d14bb0bcddabef0b48dc398e28e3cf75bfe76bc9cba4070c65c5ff563c165923"
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "f535acb3cf4f2316f0fb48f27059b5982c00d76fb7c41b92db25c86cf92fcd1a"
+    },
+    {
+      "path": "src/polygon.rs",
+      "sha256": "105213fdf585155bd55850f2175aa9204f3e25fc478b0eb4087bcb0f9af0d58f"
+    },
+    {
+      "path": "test.sh",
+      "sha256": "1c4192abb52e1d7add998f8a1a47bfd2363ceb28a22f80e54c9566ac425e6a59"
+    },
+    {
+      "path": "tests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/planning.rs",
+      "sha256": "eed5e08ec6b2d39d93c2011d0380e0564fbbd582a2148d87eb2b9d1799807c33"
+    },
+    {
+      "path": "tests/polygons.rs",
+      "sha256": "bee57bc91dea61386f42caff1c1d5d19c6f9a824849b5ca852010d273c1c939c"
+    }
+  ],
+  "user_samples": "Remain in original cutledger/src/samples; not redistributed in this fork."
+}

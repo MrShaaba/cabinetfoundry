@@ -1,0 +1,19 @@
+import {chromium} from 'playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--enable-unsafe-swiftshader']});const page=await browser.newPage({viewport:{width:1450,height:1050}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+try{
+ await mkdir('.artifacts/browser',{recursive:true});await page.goto('http://localhost:4320');await page.waitForFunction(()=>window.__cabinetPlan);await page.locator('#scene canvas[data-parts]').waitFor();
+ if(!(await page.locator('#status').textContent()).startsWith('Plan ready'))throw Error(await page.locator('#status').textContent());
+ await page.screenshot({path:'.artifacts/browser/desktop.png'});
+ await page.locator('#explode').fill('100');await page.locator('#play').click();await page.waitForFunction(()=>Number(document.querySelector('#scene canvas').dataset.explode)===0);await page.screenshot({path:'.artifacts/browser/assembled.png',fullPage:true});
+ await page.locator('#idea').fill('Width 80 cm, height 120 cm, depth 40 cm');await page.locator('#read-dimensions').click();if(await page.locator('#width').inputValue()!=='80')throw Error('Dimension parsing failed');await page.locator('#calculate').click();if(await page.evaluate(()=>window.__cabinetPlan.config.width)!==800)throw Error('Recalculation failed');
+ await page.locator('#stock').fill('1 x 100 x 100 x 18 mm @ 10');await page.locator('#calculate').click();if(!(await page.locator('#status').textContent()).includes('incomplete'))throw Error('Shortage missing');if(!await page.locator('#export-svg').isDisabled())throw Error('Empty layout export enabled');
+ await page.locator('#stock').fill('2 x 2440 x 1220 x 18 mm @ 65\n1 x 2440 x 1220 x 6 mm @ 25');await page.locator('#calculate').click();
+ const download=page.waitForEvent('download');await page.locator('#save').click();const file=await download;await file.saveAs('.artifacts/browser/saved-plan.json');await page.locator('#width').fill('60');await page.locator('#plan-file').setInputFiles('.artifacts/browser/saved-plan.json');await page.waitForFunction(()=>document.getElementById('width').value==='80');
+ await page.locator('#file').setInputFiles(process.env.MANUAL_PATH||'web/fixtures/cabinet-reference.pdf');await page.waitForFunction(()=>document.getElementById('file-status').textContent.includes('Manual loaded'),{},{timeout:60000});await page.locator('#next').click();await page.waitForFunction(()=>document.getElementById('page-number').textContent.startsWith('2 /'));
+ await page.screenshot({path:'.artifacts/browser/pdf.png',fullPage:true});
+ await page.evaluate(()=>document.getElementById('reference-name').textContent='a-very-long-original-cabinet-assembly-manual-file-name-for-mobile-layout.pdf');await page.setViewportSize({width:390,height:844});await page.screenshot({path:'.artifacts/browser/mobile.png'});if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Mobile page overflow');
+ const bad=JSON.parse(await (await import('node:fs/promises')).readFile('.artifacts/browser/saved-plan.json','utf8'));bad.inputs.doors='3';await page.locator('#plan-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bad))});await page.waitForFunction(()=>document.getElementById('status').textContent==='Invalid doors');if(await page.locator('#doors').inputValue()!=='0')throw Error('Import rollback failed');
+ if(errors.length)throw Error(errors.join('\n'));
+ await writeFile('.artifacts/browser/results.json',JSON.stringify({passed:['native estimate','3D rendering','assembly animation','dimension parsing','shortage','save/import','PDF upload/navigation','mobile layout','invalid import rollback'],errors},null,2));console.log('CabinetFoundry: 9 browser scenarios passed');
+}finally{await browser.close()}

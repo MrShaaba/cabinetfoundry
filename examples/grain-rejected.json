@@ -1,0 +1,44 @@
+{
+  "units": "mm",
+  "stock": {
+    "id": "sheet",
+    "width": 3,
+    "height": 4
+  },
+  "grain": "y",
+  "parts": [
+    {
+      "id": "L",
+      "vertices": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 3
+        }
+      ],
+      "allowed_rotations": [
+        0
+      ],
+      "grain": "x"
+    }
+  ]
+}
